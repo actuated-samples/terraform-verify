@@ -1,0 +1,22 @@
+name: CI
+
+on:
+    pull_request:
+        branches:
+        - '*'
+    push:
+        branches:
+        - master
+        - main
+    workflow_dispatch:
+
+jobs:
+    specs:
+        name: specs
+        runs-on: actuated-2cpu-8gb
+
+        steps:
+        - uses: actions/checkout@v4
+        - uses: alexellis/arkade-get@master
+          with:
+            terraform: 1.5.7
